@@ -63,11 +63,39 @@ Medical imaging pipeline for processing Whole Slide Images (WSI) with focus on:
 ### SLURM Scripts
 - Various submission scripts for HPC batch processing
 
+### Qwen OCR Module (`qwen/`)
+- **qwen_ocr_notebook.ipynb**: Interactive Jupyter notebook for OCR on WSI label stickers
+  - Supports Qwen2.5-VL-7B-Instruct and Qwen3-VL-30B-A3B-Instruct models
+  - 4-bit quantization using BitsAndBytes for efficient inference
+  - Multi-GPU support with automatic device mapping
+  - Customizable prompts for structured text extraction
+  - Side-by-side visualization of images and OCR results
+  - Batch processing capabilities for multiple images
+  - Model comparison utilities (7B vs 30B)
+
+- **requirements.txt**: Dependencies for Qwen vision-language models
+  - PyTorch, Transformers, Accelerate, BitsAndBytes
+  - qwen-vl-utils for vision processing
+  - Visualization and Jupyter dependencies
+
+- **README.md**: Comprehensive setup and usage documentation
+  - Installation instructions
+  - Hardware requirements (tested on 2x RTX 5000 32GB)
+  - Usage examples and prompt templates
+  - Troubleshooting guide
+
 ## Data Flow
+
+### WSI Processing Pipeline
 1. WSI file → detect_wsi_mpp_and_patch_size() → WSI manifest (JSON) with per-slide patch sizes
 2. WSI file → extract_patches_coords_cucim.py (with correct patch size) → H5 coordinates file
-3. WSI + H5 → process_wsi_with_titan.py → PT embedding file  
+3. WSI + H5 → process_wsi_with_titan.py → PT embedding file
 4. PT embedding → organ classifier → JSON results
+
+### Qwen OCR Pipeline
+1. WSI label image (PNG/JPEG) → Qwen VLM model → Extracted text
+2. Optional: Custom prompt → Model → Structured output (JSON, key-value pairs, etc.)
+3. Batch mode: Image directory → Batch processor → JSON results file
 
 ### Auto Patch Size Mode
 When using `--auto-patch-size`:

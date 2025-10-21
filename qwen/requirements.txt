@@ -1,0 +1,27 @@
+# Qwen Vision-Language OCR Dependencies
+
+# Core deep learning
+torch>=2.0.0
+torchvision>=0.15.0
+
+# Transformers and quantization
+transformers>=4.50.0
+accelerate>=0.20.0
+bitsandbytes>=0.43.0
+
+# Qwen utilities
+qwen-vl-utils
+
+# Image processing
+Pillow>=10.0.0
+
+# Visualization
+matplotlib>=3.7.0
+
+# Jupyter
+jupyter>=1.0.0
+ipykernel>=6.25.0
+ipywidgets>=8.0.0
+
+# Optional: for better performance
+flash-attn>=2.0.0  # Optional but recommended for faster inference
